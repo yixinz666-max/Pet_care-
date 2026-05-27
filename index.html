@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -600,43 +600,46 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" onsubmit="handleSubmit(event)">
+                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
                     <h3>快速预约</h3>
+                    <input type="hidden" name="access_key" value="4e531d9a-4c0b-4163-922a-597a261eab7c">
+                    <input type="hidden" name="redirect" value="https://yixinz666-max.github.io/Pet_care-/index.html">
                     <div class="form-group">
                         <label for="name">您的姓名 *</label>
-                        <input type="text" id="name" placeholder="请输入您的姓名" required>
+                        <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
                     </div>
                     <div class="form-group">
                         <label for="phone">联系电话 *</label>
-                        <input type="tel" id="phone" placeholder="请输入您的手机号" required>
+                        <input type="tel" id="phone" name="phone" placeholder="请输入您的手机号" required>
                     </div>
                     <div class="form-group">
                         <label for="petType">宠物类型</label>
-                        <select id="petType">
+                        <select id="petType" name="petType">
                             <option value="">请选择宠物类型</option>
-                            <option value="small-dog">小型犬</option>
-                            <option value="medium-dog">中型犬</option>
-                            <option value="large-dog">大型犬</option>
-                            <option value="cat">猫咪</option>
-                            <option value="other">其他</option>
+                            <option value="小型犬">小型犬</option>
+                            <option value="中型犬">中型犬</option>
+                            <option value="大型犬">大型犬</option>
+                            <option value="猫咪">猫咪</option>
+                            <option value="其他">其他</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="service">服务项目</label>
-                        <select id="service">
+                        <select id="service" name="service">
                             <option value="">请选择服务项目</option>
-                            <option value="basic">基础洗护</option>
-                            <option value="beauty">精致美容</option>
-                            <option value="spa">SPA护理</option>
-                            <option value="dental">口腔护理</option>
-                            <option value="home">上门服务</option>
+                            <option value="基础洗护">基础洗护</option>
+                            <option value="精致美容">精致美容</option>
+                            <option value="SPA护理">SPA护理</option>
+                            <option value="口腔护理">口腔护理</option>
+                            <option value="上门服务">上门服务</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="message">备注留言</label>
-                        <textarea id="message" placeholder="如有特殊需求，请在此留言..."></textarea>
+                        <textarea id="message" name="message" placeholder="如有特殊需求，请在此留言..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%">提交预约</button>
+                    <p style="text-align:center;margin-top:12px;font-size:0.75rem;color:#aaa;">提交即表示同意我们的服务条款</p>
                 </form>
             </div>
         </div>
@@ -705,12 +708,21 @@
         });
 
         // Form submit
-        function handleSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            if (!name) return;
-            alert('🎉 预约提交成功！\n\n感谢 ' + name + '，我们会尽快与您联系确认预约时间。\n如有紧急需求，请拨打：400-888-PETS');
-            e.target.reset();
+        );
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('🎉 预约提交成功！\n\n感谢 ' + formData.get('name') + '，我们会尽快与您联系确认预约时间。\n如有紧急需求，请拨打：400-888-PETS');
+                    form.reset();
+                } else {
+                    alert('❌ 提交失败，请稍后重试或直接拨打电话：400-888-PETS');
+                }
+            } catch (err) {
+                alert('❌ 网络错误，请稍后重试或直接拨打电话：400-888-PETS');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
